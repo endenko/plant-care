@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlantCare — Tưới nước cây</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-emoji">🌱</span> <span>PlantCare</span></div>
+    <div class="topbar-stats" id="topbarStats"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="dashboard">📊 Dashboard</button>
+    <button class="tab" data-view="plants">🌿 Cây</button>
+    <button class="tab" data-view="add">➕ Thêm cây</button>
+  </nav>
+
+  <main class="content">
+    <!-- Dashboard -->
+    <section class="view active" id="view-dashboard">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="card">
+        <div class="card-head"><h2>⚠️ Cây cần được tưới</h2></div>
+        <div id="overdueList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>💡 Tưới gần đây</h2></div>
+        <div id="recentLog"></div>
+      </div>
+    </section>
+
+    <!-- Plants list -->
+    <section class="view" id="view-plants">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="🔍 Tìm cây / loài / chậu..." aria-label="Tìm cây">
+        <select id="sortBy" aria-label="Sắp xếp">
+          <option value="due">📅 Hạn gần nhất</option>
+          <option value="name">🔤 Tên</option>
+          <option value="overdue">⚠️ Quá hạn trước</option>
+        </select>
+      </div>
+      <div class="plant-grid" id="plantGrid"></div>
+    </section>
+
+    <!-- Add plant -->
+    <section class="view" id="view-add">
+      <div class="card add-card">
+        <div class="card-head"><h2>➕ Thêm cây</h2></div>
+        <form id="plantForm" class="plant-form">
+          <label>Tên cây
+            <input id="fName" type="text" placeholder="Ví dụ: Trầu bà" required maxlength="80">
+          </label>
+          <div class="form-row">
+            <label>Loài
+              <input id="fSpecies" type="text" placeholder="Species" maxlength="60">
+            </label>
+            <label>Tưới mỗi (ngày)
+              <input id="fFreq" type="number" min="1" max="60" value="7" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Chậu
+              <input id="fSoil" type="text" placeholder="Đất dinh dưỡng" maxlength="40">
+            </label>
+            <label>Tưới lần cuối
+              <input id="fLastWatered" type="date" required>
+            </label>
+          </div>
+          <label>Ghi chú
+            <input id="fNotes" type="text" maxlength="240" placeholder="Ví dụ: Cây nhạy sáng">
+          </label>
+          <button type="submit" class="btn-primary">💾 Lưu cây</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">PlantCare · Tưới nước cây — lưu trên máy bạn</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

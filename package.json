@@ -1,0 +1,13 @@
+{
+  "name": "plant-care",
+  "version": "1.0.0",
+  "description": "PlantCare — plant care tracker with watering reminders (0-dep vanilla JS)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "author": "user",
+  "license": "MIT",
+  "keywords": ["plants", "care", "tracker", "vanilla"]
+}
